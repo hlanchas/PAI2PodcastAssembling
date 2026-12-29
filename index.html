@@ -87,6 +87,25 @@
             font-size: 0.95rem;
             text-align: left;
             color: #78350f;
+            line-height: 1.5;
+        }
+        .save-screenshot {
+            margin-top: 10px;
+            background: #f9fafb;
+            border: 1px dashed #d1d5db;
+            padding: 18px 16px;
+            border-radius: 8px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        .save-screenshot img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-top: 8px;
+            border: 1px solid #e5e7eb;
         }
         .controls {
             margin-top: 28px;
@@ -115,6 +134,15 @@
             color: #2563eb;
             text-decoration: underline;
         }
+        /* RTL support for Arabic */
+        html[dir="rtl"] ul.instructions {
+            padding-left: 0;
+            padding-right: 22px;
+        }
+        html[dir="rtl"] .reminder-box {
+            border-left: none;
+            border-right: 4px solid #f59e0b;
+        }
     </style>
 </head>
 <body>
@@ -135,7 +163,11 @@
             📸 Screenshot: WaveCraft start screen showing "Blank project" selected.<br>
             <!-- Replace with: <img src="wavecraft-start.png" alt="WaveCraft start screen"> -->
         </div>
-        <div class="reminder-box" id="reminder1">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
+        <div class="reminder-box" id="reminder1"></div>
+        <div class="save-screenshot" id="save1">
+            <!-- Replace with: <img src="save-project.png" alt="Save .wavecraft project"> -->
+            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        </div>
     </div>
 
     <!-- Step 2 -->
@@ -150,7 +182,10 @@
             📸 Image: OneDrive folder with audio files and an arrow pointing to the WaveCraft import button.<br>
             <!-- Replace with: <img src="onedrive-import.png" alt="Import from OneDrive"> -->
         </div>
-        <div class="reminder-box" id="reminder2">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
+        <div class="reminder-box" id="reminder2"></div>
+        <div class="save-screenshot" id="save2">
+            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        </div>
     </div>
 
     <!-- Step 3 -->
@@ -166,7 +201,10 @@
             🎬 Video: Screen recording showing how to drag and arrange clips on the timeline.<br>
             <!-- Replace with: <video controls src="drag-tracks.mp4"></video> -->
         </div>
-        <div class="reminder-box" id="reminder3">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
+        <div class="reminder-box" id="reminder3"></div>
+        <div class="save-screenshot" id="save3">
+            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        </div>
     </div>
 
     <!-- Step 4 -->
@@ -180,7 +218,10 @@
             🎬 Video: Adjusting volume sliders on different tracks.<br>
             <!-- Replace with: <video controls src="volume-control.mp4"></video> -->
         </div>
-        <div class="reminder-box" id="reminder4">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
+        <div class="reminder-box" id="reminder4"></div>
+        <div class="save-screenshot" id="save4">
+            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        </div>
     </div>
 
     <!-- Step 5 -->
@@ -194,7 +235,10 @@
             🎬 Video: Demonstrating fade handles and the "Music under voice" option.<br>
             <!-- Replace with: <video controls src="fade-music-under-voice.mp4"></video> -->
         </div>
-        <div class="reminder-box" id="reminder5">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
+        <div class="reminder-box" id="reminder5"></div>
+        <div class="save-screenshot" id="save5">
+            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        </div>
     </div>
 
     <!-- Step 6 -->
@@ -209,7 +253,10 @@
             📸 Image: Export MP3 button and Save project option in WaveCraft.<br>
             <!-- Replace with: <img src="export-mp3.png" alt="Export and save options"> -->
         </div>
-        <div class="reminder-box" id="reminder6">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
+        <div class="reminder-box" id="reminder6"></div>
+        <div class="save-screenshot" id="save6">
+            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        </div>
     </div>
 
     <div class="controls">
@@ -228,7 +275,8 @@
             button: "árabe",
             back: "← Back",
             next: "Continue →",
-            reminder: "Remember, save your work by saving the project as a .wavecraft file to reopen later.",
+            reminder: "Remember, save your work by saving the project as a .wavecraft file to reopen later. <strong>Important:</strong> Save it in your own OneDrive folder, not in the whole group's folder.",
+            saveCaption: "📸 Screenshot: Where to click to save your project as a .wavecraft file.",
             1: {
                 title: "Step 1 — Open WaveCraft and Create a Blank Project",
                 list: [
@@ -278,9 +326,10 @@
         },
         ar: {
             button: "English",
-            back: "رجوع →",
-            next: "← متابعة",
-            reminder: "تذكّر: احفظ عملك عن طريق حفظ المشروع كملف ‎.wavecraft‎ لإعادة فتحه لاحقًا.",
+            back: "→ رجوع",
+            next: "متابعة ←",
+            reminder: "تذكّر: احفظ عملك عن طريق حفظ المشروع كملف ‎.wavecraft‎ لإعادة فتحه لاحقًا. <strong>مهم:</strong> احفظه في مجلد OneDrive الخاص بك، وليس في مجلد المجموعة بأكملها.",
+            saveCaption: "📸 لقطة شاشة: المكان الذي يجب النقر عليه لحفظ مشروعك كملف ‎.wavecraft‎.",
             1: {
                 title: "الخطوة 1 — افتح WaveCraft وأنشئ مشروعًا فارغًا",
                 list: [
@@ -348,7 +397,20 @@
             document.getElementById('step' + i + '-title').textContent = texts[lang][i].title;
             const ul = document.getElementById('step' + i + '-list');
             ul.innerHTML = texts[lang][i].list.map(item => `<li>${item}</li>`).join('');
-            document.getElementById('reminder' + i).textContent = texts[lang].reminder;
+            document.getElementById('reminder' + i).innerHTML = texts[lang].reminder;
+
+            // Update save screenshot caption while preserving any actual <img> if already inserted
+            const saveBox = document.getElementById('save' + i);
+            const img = saveBox.querySelector('img');
+            if (img) {
+                saveBox.innerHTML = '';
+                saveBox.appendChild(img);
+                const caption = document.createElement('div');
+                caption.textContent = texts[lang].saveCaption;
+                saveBox.appendChild(caption);
+            } else {
+                saveBox.textContent = texts[lang].saveCaption;
+            }
         }
 
         // Update buttons state
