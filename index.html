@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Podcast Montage Tutorial</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        .step { display: none; margin: 20px auto; max-width: 600px; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        .step.active { display: block; }
+        .controls button { margin: 10px; padding: 10px 20px; cursor: pointer; }
+        .lang-toggle { margin-bottom: 20px; }
+        img { max-width: 100%; height: auto; margin-top: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="lang-toggle">
+        <button onclick="setLanguage('en')">English</button>
+        <button onclick="setLanguage('ar')">العربية</button>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step active" id="step-1" data-en="Step 1: Open Your Project" data-ar="الخطوة 1: افتح مشروعك">
+        <h2 class="step-title"></h2>
+        <p class="step-text"></p>
+        <!-- <img src="screenshot1.png" alt="Screenshot 1"> -->
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" id="step-2" data-en="Step 2: Import Your Music" data-ar="الخطوة 2: استيراد الموسيقى">
+        <h2 class="step-title"></h2>
+        <p class="step-text"></p>
+    </div>
+
+    <!-- Add more steps here... -->
+
+    <div class="controls">
+        <button id="back-btn" onclick="changeStep(-1)">Back / رجوع</button>
+        <button id="next-btn" onclick="changeStep(1)">Continue / متابعة</button>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        let currentLang = 'en';
+        const steps = document.querySelectorAll('.step');
+        const stepTexts = {
+            en: [
+                "Open WaveCraft and upload your recorded voice track.",
+                "Import your intro and outro music as separate tracks.",
+                // ... Add English texts for all steps
+            ],
+            ar: [
+                "افتح WaveCraft وقم بتحميل ملف التسجيل الصوتي.",
+                "قم باستيراد موسيقى البداية والنهاية كمسارات منفصلة.",
+                // ... Add Arabic texts for all steps
+            ]
+        };
+
+        function showStep(index) {
+            steps.forEach((step, i) => {
+                step.classList.toggle('active', i === index);
+            });
+            updateStepContent();
+        }
+
+        function updateStepContent() {
+            const step = steps[currentStep];
+            const title = step.querySelector('.step-title');
+            const text = step.querySelector('.step-text');
+            title.textContent = step.dataset[currentLang];
+            text.textContent = stepTexts[currentLang][currentStep];
+        }
+
+        function changeStep(direction) {
+            currentStep += direction;
+            if (currentStep < 0) currentStep = 0;
+            if (currentStep >= steps.length) currentStep = steps.length - 1;
+            showStep(currentStep);
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            updateStepContent();
+        }
+
+        // Initialize
+        showStep(0);
+    </script>
+</body>
+</html>
