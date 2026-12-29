@@ -13,7 +13,7 @@
             color: #1f2937;
         }
         .container {
-            max-width: 760px;
+            max-width: 780px;
             margin: 0 auto;
             background: #ffffff;
             padding: 28px 32px;
@@ -61,22 +61,35 @@
         ul.instructions li {
             margin-bottom: 10px;
         }
-        .media-placeholder {
+        .media-box {
             background: #eef2f7;
-            border: 1px dashed #9ca3af;
-            padding: 30px 20px;
+            border: 1px solid #cbd5e1;
+            padding: 16px;
             margin: 20px 0;
             border-radius: 8px;
-            color: #4b5563;
-            font-style: italic;
             text-align: center;
         }
-        .media-placeholder img,
-        .media-placeholder video {
+        .media-box p {
+            margin: 0 0 10px 0;
+            font-size: 0.9rem;
+            color: #4b5563;
+            font-style: italic;
+        }
+        .media-box img {
             max-width: 100%;
+            max-height: 400px;
             height: auto;
             border-radius: 6px;
-            margin-top: 10px;
+            display: block;
+            margin: 0 auto;
+        }
+        .media-box video {
+            width: 100%;
+            max-height: 420px;
+            border-radius: 6px;
+            background: #000;
+            display: block;
+            margin: 0 auto;
         }
         .reminder-box {
             background: #fffbeb;
@@ -92,20 +105,25 @@
         .save-screenshot {
             margin-top: 10px;
             background: #f9fafb;
-            border: 1px dashed #d1d5db;
-            padding: 18px 16px;
+            border: 1px dashed #cbd5e1;
+            padding: 14px 16px;
             border-radius: 8px;
             text-align: center;
-            color: #6b7280;
+            color: #4b5563;
             font-size: 0.9rem;
+        }
+        .save-screenshot p {
+            margin: 0 0 10px 0;
             font-style: italic;
         }
         .save-screenshot img {
             max-width: 100%;
+            max-height: 280px;
             height: auto;
             border-radius: 6px;
-            margin-top: 8px;
             border: 1px solid #e5e7eb;
+            display: block;
+            margin: 0 auto;
         }
         .controls {
             margin-top: 28px;
@@ -138,10 +156,12 @@
         html[dir="rtl"] ul.instructions {
             padding-left: 0;
             padding-right: 22px;
+            text-align: right;
         }
         html[dir="rtl"] .reminder-box {
             border-left: none;
             border-right: 4px solid #f59e0b;
+            text-align: right;
         }
     </style>
 </head>
@@ -154,108 +174,91 @@
 
     <!-- Step 1 -->
     <div class="step active" id="step1">
-        <h2 id="step1-title">Step 1 — Open WaveCraft and Create a Blank Project</h2>
-        <ul class="instructions" id="step1-list">
-            <li>Open the WaveCraft editor in a new tab: <a href="https://jconnolly84.github.io/wavecraft/" target="_blank" rel="noopener noreferrer">https://jconnolly84.github.io/wavecraft/</a></li>
-            <li>Click <strong>"Blank project"</strong> (the first option with a plus icon).</li>
-        </ul>
-        <div class="media-placeholder">
-            📸 Screenshot: WaveCraft start screen showing "Blank project" selected.<br>
-            <!-- Replace with: <img src="wavecraft-start.png" alt="WaveCraft start screen"> -->
+        <h2 id="step1-title"></h2>
+        <ul class="instructions" id="step1-list"></ul>
+        <div class="media-box">
+            <p id="cap1"></p>
+            <img src="media/WaveCraftStart.jpg" alt="WaveCraft start screen">
         </div>
         <div class="reminder-box" id="reminder1"></div>
-        <div class="save-screenshot" id="save1">
-            <!-- Replace with: <img src="save-project.png" alt="Save .wavecraft project"> -->
-            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        <div class="save-screenshot">
+            <p class="save-caption" id="savecap1"></p>
+            <img src="media/WaveCraftSaveProject.jpg" alt="Save .wavecraft project">
         </div>
     </div>
 
     <!-- Step 2 -->
     <div class="step" id="step2">
-        <h2 id="step2-title">Step 2 — Import Your Audio Files from OneDrive</h2>
-        <ul class="instructions" id="step2-list">
-            <li>Open your OneDrive folder containing your voice recording, intro/outro music, and sound effects.</li>
-            <li>In WaveCraft, click the <strong>Import</strong> button (or drag the files directly into the browser window).</li>
-            <li>Import your voice recording first, then add music and sound effects as separate tracks.</li>
-        </ul>
-        <div class="media-placeholder">
-            📸 Image: OneDrive folder with audio files and an arrow pointing to the WaveCraft import button.<br>
-            <!-- Replace with: <img src="onedrive-import.png" alt="Import from OneDrive"> -->
+        <h2 id="step2-title"></h2>
+        <ul class="instructions" id="step2-list"></ul>
+        <div class="media-box">
+            <p id="cap2"></p>
+            <img src="media/WaveCraftImport.jpg" alt="Import audio from OneDrive">
         </div>
         <div class="reminder-box" id="reminder2"></div>
-        <div class="save-screenshot" id="save2">
-            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        <div class="save-screenshot">
+            <p class="save-caption" id="savecap2"></p>
+            <img src="media/WaveCraftSaveProject.jpg" alt="Save .wavecraft project">
         </div>
     </div>
 
     <!-- Step 3 -->
     <div class="step" id="step3">
-        <h2 id="step3-title">Step 3 — Drag and Arrange Your Tracks</h2>
-        <ul class="instructions" id="step3-list">
-            <li>Drag your voice track to the beginning of the timeline.</li>
-            <li>Drag the intro music to the start and the outro music to the end.</li>
-            <li>Drag each sound effect to the exact moment in the story where it belongs.</li>
-            <li>Drag clips horizontally to move them in time, and drag their edges to trim them.</li>
-        </ul>
-        <div class="media-placeholder">
-            🎬 Video: Screen recording showing how to drag and arrange clips on the timeline.<br>
-            <!-- Replace with: <video controls src="drag-tracks.mp4"></video> -->
+        <h2 id="step3-title"></h2>
+        <ul class="instructions" id="step3-list"></ul>
+        <div class="media-box">
+            <p id="cap3"></p>
+            <video controls playsinline src="media/WaveCraftWorkWithTracks.mp4"></video>
         </div>
         <div class="reminder-box" id="reminder3"></div>
-        <div class="save-screenshot" id="save3">
-            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        <div class="save-screenshot">
+            <p class="save-caption" id="savecap3"></p>
+            <img src="media/WaveCraftSaveProject.jpg" alt="Save .wavecraft project">
         </div>
     </div>
 
     <!-- Step 4 -->
     <div class="step" id="step4">
-        <h2 id="step4-title">Step 4 — Control the Volume of Each Track</h2>
-        <ul class="instructions" id="step4-list">
-            <li>Use the <strong>volume slider</strong> on each track to make the voice loud and clear while keeping music and effects as background sounds.</li>
-            <li>Use the <strong>Mute</strong> and <strong>Solo</strong> buttons to isolate tracks while checking the balance.</li>
-        </ul>
-        <div class="media-placeholder">
-            🎬 Video: Adjusting volume sliders on different tracks.<br>
-            <!-- Replace with: <video controls src="volume-control.mp4"></video> -->
+        <h2 id="step4-title"></h2>
+        <ul class="instructions" id="step4-list"></ul>
+        <div class="media-box">
+            <p id="cap4"></p>
+            <video controls playsinline src="media/WaveCraftWorkWithTracksVolume.mp4"></video>
         </div>
         <div class="reminder-box" id="reminder4"></div>
-        <div class="save-screenshot" id="save4">
-            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        <div class="save-screenshot">
+            <p class="save-caption" id="savecap4"></p>
+            <img src="media/WaveCraftSaveProject.jpg" alt="Save .wavecraft project">
         </div>
     </div>
 
     <!-- Step 5 -->
     <div class="step" id="step5">
-        <h2 id="step5-title">Step 5 — Add Fade In/Out and "Music Under Voice"</h2>
-        <ul class="instructions" id="step5-list">
-            <li><strong>Fade in/out:</strong> On the music track, drag the small dots at the top corners of the clip to create a fade-in at the start and a fade-out at the end.</li>
-            <li><strong>Music under voice:</strong> Click the <strong>"Music under voice"</strong> button so WaveCraft automatically lowers the music whenever someone is speaking.</li>
-        </ul>
-        <div class="media-placeholder">
-            🎬 Video: Demonstrating fade handles and the "Music under voice" option.<br>
-            <!-- Replace with: <video controls src="fade-music-under-voice.mp4"></video> -->
+        <h2 id="step5-title"></h2>
+        <ul class="instructions" id="step5-list"></ul>
+        <div class="media-box">
+            <p id="cap5"></p>
+            <video controls playsinline src="media/WaveCraftWorkWithFades.mp4"></video>
         </div>
         <div class="reminder-box" id="reminder5"></div>
-        <div class="save-screenshot" id="save5">
-            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        <div class="save-screenshot">
+            <p class="save-caption" id="savecap5"></p>
+            <img src="media/WaveCraftSaveProject.jpg" alt="Save .wavecraft project">
         </div>
     </div>
 
     <!-- Step 6 -->
     <div class="step" id="step6">
-        <h2 id="step6-title">Step 6 — Export Your Podcast and Save Your Project</h2>
-        <ul class="instructions" id="step6-list">
-            <li>Listen to the whole podcast from start to finish to check the voice clarity, timing, and volume balance.</li>
-            <li>Click <strong>Export MP3</strong> to download your final podcast file.</li>
-            <li>Save your project as a <strong>.wavecraft</strong> file so you can reopen and edit it later.</li>
-        </ul>
-        <div class="media-placeholder">
-            📸 Image: Export MP3 button and Save project option in WaveCraft.<br>
-            <!-- Replace with: <img src="export-mp3.png" alt="Export and save options"> -->
+        <h2 id="step6-title"></h2>
+        <ul class="instructions" id="step6-list"></ul>
+        <div class="media-box">
+            <p id="cap6"></p>
+            <img src="media/WaveCraftSaveProject.jpg" alt="Export and save project">
         </div>
         <div class="reminder-box" id="reminder6"></div>
-        <div class="save-screenshot" id="save6">
-            📸 Screenshot: Where to click to save your project as a .wavecraft file.
+        <div class="save-screenshot">
+            <p class="save-caption" id="savecap6"></p>
+            <img src="media/WaveCraftSaveProject.jpg" alt="Save .wavecraft project">
         </div>
     </div>
 
@@ -276,7 +279,15 @@
             back: "← Back",
             next: "Continue →",
             reminder: "Remember, save your work by saving the project as a .wavecraft file to reopen later. <strong>Important:</strong> Save it in your own OneDrive folder, not in the whole group's folder.",
-            saveCaption: "📸 Screenshot: Where to click to save your project as a .wavecraft file.",
+            saveCaption: "📸 Where to click to save your project as a .wavecraft file:",
+            captions: {
+                1: "WaveCraft start screen — select Blank project.",
+                2: "Import your voice recording, music, and sound effects from OneDrive.",
+                3: "Video: Drag and arrange your tracks on the timeline.",
+                4: "Video: Control the volume of each track.",
+                5: "Video: Add Fade In/Out and use the Music under voice option.",
+                6: "Save your project and export your final MP3."
+            },
             1: {
                 title: "Step 1 — Open WaveCraft and Create a Blank Project",
                 list: [
@@ -329,7 +340,15 @@
             back: "→ رجوع",
             next: "متابعة ←",
             reminder: "تذكّر: احفظ عملك عن طريق حفظ المشروع كملف ‎.wavecraft‎ لإعادة فتحه لاحقًا. <strong>مهم:</strong> احفظه في مجلد OneDrive الخاص بك، وليس في مجلد المجموعة بأكملها.",
-            saveCaption: "📸 لقطة شاشة: المكان الذي يجب النقر عليه لحفظ مشروعك كملف ‎.wavecraft‎.",
+            saveCaption: "📸 المكان الذي يجب النقر عليه لحفظ مشروعك كملف ‎.wavecraft‎:",
+            captions: {
+                1: "شاشة بدء WaveCraft — اختر مشروعًا فارغًا (Blank project).",
+                2: "استيراد تسجيل الصوت والموسيقى والمؤثرات الصوتية من OneDrive.",
+                3: "فيديو: اسحب المسارات ورتبها على المخطط الزمني.",
+                4: "فيديو: التحكم في مستوى صوت كل مسار.",
+                5: "فيديو: إضافة التلاشي الداخلي/الخارجي واستخدام خيار الموسيقى تحت الصوت.",
+                6: "احفظ مشروعك وقم بتصدير ملف MP3 النهائي."
+            },
             1: {
                 title: "الخطوة 1 — افتح WaveCraft وأنشئ مشروعًا فارغًا",
                 list: [
@@ -387,33 +406,23 @@
 
         const lang = isArabic ? 'ar' : 'en';
 
-        // Update language button & nav buttons
+        // Language & navigation buttons
         document.getElementById('langBtn').textContent = texts[lang].button;
         document.getElementById('backBtn').textContent = texts[lang].back;
         document.getElementById('nextBtn').textContent = texts[lang].next;
 
-        // Update all steps content in the active language
+        // Update all steps text, captions and reminder boxes
         for (let i = 1; i <= totalSteps; i++) {
             document.getElementById('step' + i + '-title').textContent = texts[lang][i].title;
             const ul = document.getElementById('step' + i + '-list');
             ul.innerHTML = texts[lang][i].list.map(item => `<li>${item}</li>`).join('');
-            document.getElementById('reminder' + i).innerHTML = texts[lang].reminder;
 
-            // Update save screenshot caption while preserving any actual <img> if already inserted
-            const saveBox = document.getElementById('save' + i);
-            const img = saveBox.querySelector('img');
-            if (img) {
-                saveBox.innerHTML = '';
-                saveBox.appendChild(img);
-                const caption = document.createElement('div');
-                caption.textContent = texts[lang].saveCaption;
-                saveBox.appendChild(caption);
-            } else {
-                saveBox.textContent = texts[lang].saveCaption;
-            }
+            document.getElementById('cap' + i).textContent = texts[lang].captions[i];
+            document.getElementById('reminder' + i).innerHTML = texts[lang].reminder;
+            document.getElementById('savecap' + i).textContent = texts[lang].saveCaption;
         }
 
-        // Update buttons state
+        // Button states
         document.getElementById('backBtn').disabled = currentStep === 1;
         document.getElementById('nextBtn').disabled = currentStep === totalSteps;
     }
