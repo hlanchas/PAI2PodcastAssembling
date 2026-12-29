@@ -5,100 +5,211 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WaveCraft Podcast Tutorial</title>
     <style>
-        body { font-family: system-ui, sans-serif; text-align: center; padding: 20px; background: #f5f5f5; }
-        .container { max-width: 700px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .step { display: none; }
-        .step.active { display: block; }
-        h2 { color: #1a1a2e; }
-        .media-placeholder { background: #e0e0e0; padding: 40px; margin: 20px 0; border-radius: 8px; color: #666; font-style: italic; }
-        .controls { margin-top: 30px; display: flex; justify-content: space-between; }
-        button { padding: 12px 24px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
-        .nav-btn { background: #1a1a2e; color: white; }
-        .nav-btn:disabled { background: #ccc; cursor: not-allowed; }
-        .lang-btn { background: #ff6b6b; color: white; margin-bottom: 20px; }
-        .lang-btn:hover { background: #ee5a5a; }
-        .nav-btn:hover:not(:disabled) { background: #2d2d4a; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 28px 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 8px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: 1px solid #d1d5db;
+            color: #6b7280;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            opacity: 0.75;
+            transition: opacity 0.2s, background 0.2s;
+        }
+        .lang-btn:hover {
+            opacity: 1;
+            background: #f3f4f6;
+        }
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+        }
+        h2 {
+            color: #111827;
+            margin-top: 0;
+            font-size: 1.45rem;
+        }
+        ul.instructions {
+            text-align: left;
+            padding-left: 22px;
+            line-height: 1.75;
+            margin: 16px 0;
+        }
+        ul.instructions li {
+            margin-bottom: 10px;
+        }
+        .media-placeholder {
+            background: #eef2f7;
+            border: 1px dashed #9ca3af;
+            padding: 30px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            color: #4b5563;
+            font-style: italic;
+            text-align: center;
+        }
+        .media-placeholder img,
+        .media-placeholder video {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .reminder-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 12px 16px;
+            margin-top: 20px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            text-align: left;
+            color: #78350f;
+        }
+        .controls {
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .nav-btn {
+            padding: 12px 24px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #1e293b;
+            color: #ffffff;
+            transition: background 0.2s;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background: #334155;
+        }
+        .nav-btn:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+        a {
+            color: #2563eb;
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
 <div class="container">
-    <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">العربية / English</button>
+    <!-- Top right language button -->
+    <div class="top-bar">
+        <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">árabe</button>
+    </div>
 
     <!-- Step 1 -->
     <div class="step active" id="step1">
         <h2 id="step1-title">Step 1 — Open WaveCraft and Create a Blank Project</h2>
-        <p id="step1-text">
-            Go to: <strong>https://jconnolly84.github.io/wavecraft/</strong><br>
-            Click <strong>"Blank project"</strong> (the first option with a plus icon).
-        </p>
+        <ul class="instructions" id="step1-list">
+            <li>Open the WaveCraft editor in a new tab: <a href="https://jconnolly84.github.io/wavecraft/" target="_blank" rel="noopener noreferrer">https://jconnolly84.github.io/wavecraft/</a></li>
+            <li>Click <strong>"Blank project"</strong> (the first option with a plus icon).</li>
+        </ul>
         <div class="media-placeholder">
-            📸 <strong>Screenshot:</strong> WaveCraft start screen showing "Blank project" selected.
-            <!-- Replace with: <img src="wavecraft-start.png" alt="WaveCraft start screen" style="max-width:100%;"> -->
+            📸 Screenshot: WaveCraft start screen showing "Blank project" selected.<br>
+            <!-- Replace with: <img src="wavecraft-start.png" alt="WaveCraft start screen"> -->
         </div>
+        <div class="reminder-box" id="reminder1">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
     </div>
 
     <!-- Step 2 -->
     <div class="step" id="step2">
         <h2 id="step2-title">Step 2 — Import Your Audio Files from OneDrive</h2>
-        <p id="step2-text">
-            Open your OneDrive folder containing your voice recording, intro/outro music, and sound effects.<br>
-            In WaveCraft, click the <strong>Import</strong> button (or drag the files into the browser).<br>
-            Select your voice recording first, then import music and effects as separate tracks.
-        </p>
+        <ul class="instructions" id="step2-list">
+            <li>Open your OneDrive folder containing your voice recording, intro/outro music, and sound effects.</li>
+            <li>In WaveCraft, click the <strong>Import</strong> button (or drag the files directly into the browser window).</li>
+            <li>Import your voice recording first, then add music and sound effects as separate tracks.</li>
+        </ul>
         <div class="media-placeholder">
-            📸 <strong>Image:</strong> OneDrive folder with audio files + arrow to WaveCraft import button.
+            📸 Image: OneDrive folder with audio files and an arrow pointing to the WaveCraft import button.<br>
+            <!-- Replace with: <img src="onedrive-import.png" alt="Import from OneDrive"> -->
         </div>
+        <div class="reminder-box" id="reminder2">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
     </div>
 
     <!-- Step 3 -->
     <div class="step" id="step3">
         <h2 id="step3-title">Step 3 — Drag and Arrange Your Tracks</h2>
-        <p id="step3-text">
-            Drag your voice track to the beginning of the timeline.<br>
-            Drag intro music to the start, outro music to the end.<br>
-            Drag each sound effect to the exact moment it belongs.<br>
-            Drag clips horizontally to move them, and drag edges to trim.
-        </p>
+        <ul class="instructions" id="step3-list">
+            <li>Drag your voice track to the beginning of the timeline.</li>
+            <li>Drag the intro music to the start and the outro music to the end.</li>
+            <li>Drag each sound effect to the exact moment in the story where it belongs.</li>
+            <li>Drag clips horizontally to move them in time, and drag their edges to trim them.</li>
+        </ul>
         <div class="media-placeholder">
-            🎬 <strong>Video:</strong> Screen recording of dragging a clip along the timeline.
+            🎬 Video: Screen recording showing how to drag and arrange clips on the timeline.<br>
+            <!-- Replace with: <video controls src="drag-tracks.mp4"></video> -->
         </div>
+        <div class="reminder-box" id="reminder3">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
     </div>
 
     <!-- Step 4 -->
     <div class="step" id="step4">
         <h2 id="step4-title">Step 4 — Control the Volume of Each Track</h2>
-        <p id="step4-text">
-            Use the <strong>volume slider</strong> on each track to make the voice loud and clear while keeping music and effects as background.<br>
-            Use <strong>Mute</strong> and <strong>Solo</strong> buttons to isolate tracks while checking balance.
-        </p>
+        <ul class="instructions" id="step4-list">
+            <li>Use the <strong>volume slider</strong> on each track to make the voice loud and clear while keeping music and effects as background sounds.</li>
+            <li>Use the <strong>Mute</strong> and <strong>Solo</strong> buttons to isolate tracks while checking the balance.</li>
+        </ul>
         <div class="media-placeholder">
-            🎬 <strong>Video:</strong> Adjusting volume sliders on different tracks.
+            🎬 Video: Adjusting volume sliders on different tracks.<br>
+            <!-- Replace with: <video controls src="volume-control.mp4"></video> -->
         </div>
+        <div class="reminder-box" id="reminder4">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
     </div>
 
     <!-- Step 5 -->
     <div class="step" id="step5">
         <h2 id="step5-title">Step 5 — Add Fade In/Out and "Music Under Voice"</h2>
-        <p id="step5-text">
-            <strong>Fade in/out:</strong> On the music track, drag the small <strong>dots</strong> at the top corners of the clip to create a fade-in and fade-out.<br>
-            <strong>Music under voice:</strong> Click the <strong>"Music under voice"</strong> button — WaveCraft will automatically turn the music down whenever someone is speaking.
-        </p>
+        <ul class="instructions" id="step5-list">
+            <li><strong>Fade in/out:</strong> On the music track, drag the small dots at the top corners of the clip to create a fade-in at the start and a fade-out at the end.</li>
+            <li><strong>Music under voice:</strong> Click the <strong>"Music under voice"</strong> button so WaveCraft automatically lowers the music whenever someone is speaking.</li>
+        </ul>
         <div class="media-placeholder">
-            🎬 <strong>Video:</strong> Fade handles and the "Music under voice" button in action.
+            🎬 Video: Demonstrating fade handles and the "Music under voice" option.<br>
+            <!-- Replace with: <video controls src="fade-music-under-voice.mp4"></video> -->
         </div>
+        <div class="reminder-box" id="reminder5">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
     </div>
 
     <!-- Step 6 -->
     <div class="step" id="step6">
-        <h2 id="step6-title">Step 6 — Export Your Podcast</h2>
-        <p id="step6-text">
-            Listen to the whole podcast from start to finish.<br>
-            Click <strong>Export MP3</strong> to download your final podcast file.<br>
-            Optionally, save the project as a <strong>.wavecraft</strong> file to reopen later.
-        </p>
+        <h2 id="step6-title">Step 6 — Export Your Podcast and Save Your Project</h2>
+        <ul class="instructions" id="step6-list">
+            <li>Listen to the whole podcast from start to finish to check the voice clarity, timing, and volume balance.</li>
+            <li>Click <strong>Export MP3</strong> to download your final podcast file.</li>
+            <li>Save your project as a <strong>.wavecraft</strong> file so you can reopen and edit it later.</li>
+        </ul>
         <div class="media-placeholder">
-            📸 <strong>Image:</strong> Export MP3 button in WaveCraft.
+            📸 Image: Export MP3 button and Save project option in WaveCraft.<br>
+            <!-- Replace with: <img src="export-mp3.png" alt="Export and save options"> -->
         </div>
+        <div class="reminder-box" id="reminder6">Remember, save your work by saving the project as a .wavecraft file to reopen later.</div>
     </div>
 
     <div class="controls">
@@ -112,40 +223,135 @@
     let isArabic = false;
     const totalSteps = 6;
 
-    // English and Arabic text dictionaries
     const texts = {
         en: {
-            1: { title: "Step 1 — Open WaveCraft and Create a Blank Project", text: "Go to: https://jconnolly84.github.io/wavecraft/ <br>Click \"Blank project\" (the first option with a plus icon)." },
-            2: { title: "Step 2 — Import Your Audio Files from OneDrive", text: "Open your OneDrive folder containing your voice recording, intro/outro music, and sound effects.<br>In WaveCraft, click the Import button (or drag the files into the browser).<br>Select your voice recording first, then import music and effects as separate tracks." },
-            3: { title: "Step 3 — Drag and Arrange Your Tracks", text: "Drag your voice track to the beginning of the timeline.<br>Drag intro music to the start, outro music to the end.<br>Drag each sound effect to the exact moment it belongs.<br>Drag clips horizontally to move them, and drag edges to trim." },
-            4: { title: "Step 4 — Control the Volume of Each Track", text: "Use the volume slider on each track to make the voice loud and clear while keeping music and effects as background.<br>Use Mute and Solo buttons to isolate tracks while checking balance." },
-            5: { title: "Step 5 — Add Fade In/Out and \"Music Under Voice\"", text: "Fade in/out: On the music track, drag the small dots at the top corners of the clip to create a fade-in and fade-out.<br>Music under voice: Click the \"Music under voice\" button — WaveCraft will automatically turn the music down whenever someone is speaking." },
-            6: { title: "Step 6 — Export Your Podcast", text: "Listen to the whole podcast from start to finish.<br>Click Export MP3 to download your final podcast file.<br>Optionally, save the project as a .wavecraft file to reopen later." }
+            button: "árabe",
+            back: "← Back",
+            next: "Continue →",
+            reminder: "Remember, save your work by saving the project as a .wavecraft file to reopen later.",
+            1: {
+                title: "Step 1 — Open WaveCraft and Create a Blank Project",
+                list: [
+                    'Open the WaveCraft editor in a new tab: <a href="https://jconnolly84.github.io/wavecraft/" target="_blank" rel="noopener noreferrer">https://jconnolly84.github.io/wavecraft/</a>',
+                    'Click <strong>"Blank project"</strong> (the first option with a plus icon).'
+                ]
+            },
+            2: {
+                title: "Step 2 — Import Your Audio Files from OneDrive",
+                list: [
+                    'Open your OneDrive folder containing your voice recording, intro/outro music, and sound effects.',
+                    'In WaveCraft, click the <strong>Import</strong> button (or drag the files directly into the browser window).',
+                    'Import your voice recording first, then add music and sound effects as separate tracks.'
+                ]
+            },
+            3: {
+                title: "Step 3 — Drag and Arrange Your Tracks",
+                list: [
+                    'Drag your voice track to the beginning of the timeline.',
+                    'Drag the intro music to the start and the outro music to the end.',
+                    'Drag each sound effect to the exact moment in the story where it belongs.',
+                    'Drag clips horizontally to move them in time, and drag their edges to trim them.'
+                ]
+            },
+            4: {
+                title: "Step 4 — Control the Volume of Each Track",
+                list: [
+                    'Use the <strong>volume slider</strong> on each track to make the voice loud and clear while keeping music and effects as background sounds.',
+                    'Use the <strong>Mute</strong> and <strong>Solo</strong> buttons to isolate tracks while checking the balance.'
+                ]
+            },
+            5: {
+                title: 'Step 5 — Add Fade In/Out and "Music Under Voice"',
+                list: [
+                    '<strong>Fade in/out:</strong> On the music track, drag the small dots at the top corners of the clip to create a fade-in at the start and a fade-out at the end.',
+                    '<strong>Music under voice:</strong> Click the <strong>"Music under voice"</strong> button so WaveCraft automatically lowers the music whenever someone is speaking.'
+                ]
+            },
+            6: {
+                title: "Step 6 — Export Your Podcast and Save Your Project",
+                list: [
+                    'Listen to the whole podcast from start to finish to check the voice clarity, timing, and volume balance.',
+                    'Click <strong>Export MP3</strong> to download your final podcast file.',
+                    'Save your project as a <strong>.wavecraft</strong> file so you can reopen and edit it later.'
+                ]
+            }
         },
         ar: {
-            1: { title: "الخطوة 1 — افتح WaveCraft وأنشئ مشروعًا فارغًا", text: "انتقل إلى: https://jconnolly84.github.io/wavecraft/ <br>انقر على \"مشروع فارغ\" (الخيار الأول مع أيقونة الإضافة)." },
-            2: { title: "الخطوة 2 — استيراد ملفات الصوت من OneDrive", text: "افتح مجلد OneDrive الذي يحتوي على تسجيل الصوت وموسيقى البداية والنهاية والمؤثرات.<br>في WaveCraft، انقر على زر الاستيراد (أو اسحب الملفات إلى المتصفح).<br>اختر تسجيل الصوت أولاً، ثم استورد الموسيقى والمؤثرات كمسارات منفصلة." },
-            3: { title: "الخطوة 3 — اسحب المسارات ورتبها", text: "اسحب مسار الصوت إلى بداية المخطط الزمني.<br>اسحب موسيقى البداية إلى البداية، وموسيقى النهاية إلى النهاية.<br>اسحب كل مؤثر صوتي إلى اللحظة المناسبة.<br>اسحب المقاطع أفقيًا لتحريكها، واسحب الحواف لقصها." },
-            4: { title: "الخطوة 4 — التحكم في مستوى صوت كل مسار", text: "استخدم شريط تمرير مستوى الصوت في كل مسار لجعل الصوت واضحًا وعالٍ مع إبقاء الموسيقى والمؤثرات كخلفية.<br>استخدم أزرار كتم الصوت والعزل لفحص التوازن." },
-            5: { title: "الخطوة 5 — إضافة التلاشي و\"الموسيقى تحت الصوت\"", text: "التلاشي: على مسار الموسيقى، اسحب النقاط الصغيرة في الزوايا العلوية للمقطع لإنشاء تلاشي داخلي وخارجي.<br>الموسيقى تحت الصوت: انقر على زر \"الموسيقى تحت الصوت\" — ستخفض WaveCraft الموسيقى تلقائيًا عند التحدث." },
-            6: { title: "الخطوة 6 — تصدير البودكاست", text: "استمع إلى البودكاست بالكامل.<br>انقر على \"تصدير MP3\" لتنزيل ملف البودكاست النهائي.<br>اختياريًا، احفظ المشروع كملف .wavecraft لإعادة فتحه لاحقًا." }
+            button: "English",
+            back: "رجوع →",
+            next: "← متابعة",
+            reminder: "تذكّر: احفظ عملك عن طريق حفظ المشروع كملف ‎.wavecraft‎ لإعادة فتحه لاحقًا.",
+            1: {
+                title: "الخطوة 1 — افتح WaveCraft وأنشئ مشروعًا فارغًا",
+                list: [
+                    'افتح محرر WaveCraft في علامة تبويب جديدة: <a href="https://jconnolly84.github.io/wavecraft/" target="_blank" rel="noopener noreferrer">https://jconnolly84.github.io/wavecraft/</a>',
+                    'انقر على <strong>"مشروع فارغ" (Blank project)</strong> (الخيار الأول مع أيقونة الإضافة).'
+                ]
+            },
+            2: {
+                title: "الخطوة 2 — استيراد ملفات الصوت من OneDrive",
+                list: [
+                    'افتح مجلد OneDrive الذي يحتوي على تسجيل الصوت وموسيقى البداية والنهاية والمؤثرات الصوتية.',
+                    'في WaveCraft، انقر على زر <strong>الاستيراد (Import)</strong> أو اسحب الملفات مباشرة إلى نافذة المتصفح.',
+                    'استورد تسجيل الصوت أولاً، ثم أضف الموسيقى والمؤثرات الصوتية كمسارات منفصلة.'
+                ]
+            },
+            3: {
+                title: "الخطوة 3 — اسحب المسارات ورتبها",
+                list: [
+                    'اسحب مسار الصوت إلى بداية المخطط الزمني.',
+                    'اسحب موسيقى البداية إلى البداية وموسيقى النهاية إلى النهاية.',
+                    'اسحب كل مؤثر صوتي إلى اللحظة المناسبة في القصة.',
+                    'اسحب المقاطع أفقيًا لتحريكها في الزمن، واسحب حوافها لقصها.'
+                ]
+            },
+            4: {
+                title: "الخطوة 4 — التحكم في مستوى صوت كل مسار",
+                list: [
+                    'استخدم <strong>شريط تمرير مستوى الصوت</strong> في كل مسار لجعل الصوت عاليًا وواضحًا مع إبقاء الموسيقى والمؤثرات كأصوات خلفية.',
+                    'استخدم أزرار <strong>كتم الصوت (Mute)</strong> و<strong>العزل (Solo)</strong> لعزل المسارات أثناء فحص التوازن.'
+                ]
+            },
+            5: {
+                title: 'الخطوة 5 — إضافة التلاشي و"الموسيقى تحت الصوت"',
+                list: [
+                    '<strong>التلاشي الداخلي/الخارجي:</strong> على مسار الموسيقى، اسحب النقاط الصغيرة في الزوايا العلوية للمقطع لإنشاء تلاشي داخلي في البداية وتلاشي خارجي في النهاية.',
+                    '<strong>الموسيقى تحت الصوت:</strong> انقر على زر <strong>"Music under voice"</strong> لتقوم WaveCraft تلقائيًا بخفض الموسيقى عند التحدث.'
+                ]
+            },
+            6: {
+                title: "الخطوة 6 — تصدير البودكاست وحفظ المشروع",
+                list: [
+                    'استمع إلى البودكاست بالكامل من البداية إلى النهاية للتحقق من وضوح الصوت والتوقيت وتوازن مستوى الصوت.',
+                    'انقر على <strong>Export MP3</strong> لتنزيل ملف البودكاست النهائي.',
+                    'احفظ مشروعك كملف <strong>.wavecraft</strong> لتتمكن من إعادة فتحه وتعديله لاحقًا.'
+                ]
+            }
         }
     };
 
     function updateStep() {
-        // Hide all steps
         for (let i = 1; i <= totalSteps; i++) {
             document.getElementById('step' + i).classList.remove('active');
         }
-        // Show current step
         document.getElementById('step' + currentStep).classList.add('active');
 
-        // Update text based on language
         const lang = isArabic ? 'ar' : 'en';
-        document.getElementById('step' + currentStep + '-title').textContent = texts[lang][currentStep].title;
-        document.getElementById('step' + currentStep + '-text').innerHTML = texts[lang][currentStep].text;
 
-        // Update buttons
+        // Update language button & nav buttons
+        document.getElementById('langBtn').textContent = texts[lang].button;
+        document.getElementById('backBtn').textContent = texts[lang].back;
+        document.getElementById('nextBtn').textContent = texts[lang].next;
+
+        // Update all steps content in the active language
+        for (let i = 1; i <= totalSteps; i++) {
+            document.getElementById('step' + i + '-title').textContent = texts[lang][i].title;
+            const ul = document.getElementById('step' + i + '-list');
+            ul.innerHTML = texts[lang][i].list.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('reminder' + i).textContent = texts[lang].reminder;
+        }
+
+        // Update buttons state
         document.getElementById('backBtn').disabled = currentStep === 1;
         document.getElementById('nextBtn').disabled = currentStep === totalSteps;
     }
@@ -159,11 +365,11 @@
 
     function toggleLanguage() {
         isArabic = !isArabic;
-        document.getElementById('langBtn').textContent = isArabic ? 'English / العربية' : 'العربية / English';
+        document.documentElement.lang = isArabic ? 'ar' : 'en';
+        document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
         updateStep();
     }
 
-    // Initialize
     updateStep();
 </script>
 </body>
