@@ -129,6 +129,7 @@
             margin-top: 28px;
             display: flex;
             justify-content: space-between;
+            align-items: center;
         }
         .nav-btn {
             padding: 12px 24px;
@@ -253,7 +254,7 @@
         <ul class="instructions" id="step6-list"></ul>
         <div class="media-box">
             <p id="cap6"></p>
-            <img src="media/WaveCraftExportProject.jpg" alt="Export and save project">
+            <img src="media/WaveCraftSaveProject.jpg" alt="Export and save project">
         </div>
         <div class="reminder-box" id="reminder6"></div>
         <div class="save-screenshot">
@@ -327,11 +328,13 @@
                 ]
             },
             6: {
-                title: "Step 6 — Export Your Podcast and Save Your Project",
+                title: "Step 6 — Export, Upload and Reflect",
                 list: [
                     'Listen to the whole podcast from start to finish to check the voice clarity, timing, and volume balance.',
                     'Click <strong>Export MP3</strong> to download your final podcast file.',
-                    'Save your project as a <strong>.wavecraft</strong> file so you can reopen and edit it later.'
+                    'Save your project as a <strong>.wavecraft</strong> file so you can reopen and edit it later.',
+                    '<strong>Upload your final MP3 file to the Toddle task.</strong>',
+                    '<strong>Self-assess and reflect on your work using the rubric provided on Toddle.</strong>'
                 ]
             }
         },
@@ -388,11 +391,13 @@
                 ]
             },
             6: {
-                title: "الخطوة 6 — تصدير البودكاست وحفظ المشروع",
+                title: "الخطوة 6 — التصدير والرفع والتقييم الذاتي",
                 list: [
                     'استمع إلى البودكاست بالكامل من البداية إلى النهاية للتحقق من وضوح الصوت والتوقيت وتوازن مستوى الصوت.',
                     'انقر على <strong>Export MP3</strong> لتنزيل ملف البودكاست النهائي.',
-                    'احفظ مشروعك كملف <strong>.wavecraft</strong> لتتمكن من إعادة فتحه وتعديله لاحقًا.'
+                    'احفظ مشروعك كملف <strong>.wavecraft</strong> لتتمكن من إعادة فتحه وتعديله لاحقًا.',
+                    '<strong>قم برفع ملف MP3 النهائي إلى مهمة Toddle.</strong>',
+                    '<strong>قم بتقييم عملك والتفكير فيه ذاتيًا باستخدام معايير التقييم (الروبرك) الموجودة في Toddle.</strong>'
                 ]
             }
         }
@@ -422,9 +427,9 @@
             document.getElementById('savecap' + i).textContent = texts[lang].saveCaption;
         }
 
-        // Button states
+        // Button states: hide "Continue" on the final step
         document.getElementById('backBtn').disabled = currentStep === 1;
-        document.getElementById('nextBtn').disabled = currentStep === totalSteps;
+        document.getElementById('nextBtn').style.display = (currentStep === totalSteps) ? 'none' : 'inline-block';
     }
 
     function changeStep(direction) {
